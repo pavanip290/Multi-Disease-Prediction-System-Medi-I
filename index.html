@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<section id="about" class="mb-5">
+    <h2>About MEDI-I</h2>
+    <p>
+        MEDI-I is an AI-powered disease prediction tool. Enter your symptoms and get a predicted disease using advanced machine learning models.
+    </p>
+</section>
+
+<section id="models" class="mb-5">
+    <h2>Models Used</h2>
+    <ul>
+        <li><strong>Random Forest:</strong> Ensemble model for robust predictions.</li>
+        <li><strong>Logistic Regression:</strong> Baseline linear model.</li>
+        <li><strong>SVM:</strong> Handles complex decision boundaries effectively.</li>
+        <li><strong>Ensemble Voting:</strong> Combines predictions for highest accuracy.</li>
+    </ul>
+</section>
+
+<section id="prediction" class="mb-5">
+    <h2>Disease Prediction Form</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="age" class="form-label">Age</label>
+            <input type="number" class="form-control" id="age" name="age" required>
+        </div>
+        <div class="mb-3">
+            <label for="symptoms_text" class="form-label">Enter Symptoms</label>
+            <textarea class="form-control" id="symptoms_text" name="symptoms_text" rows="4" placeholder="e.g., fever, headache, fatigue" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning">Predict Disease</button>
+    </form>
+
+    {% if prediction %}
+    <div class="card mt-4 p-3 bg-light text-dark rounded">
+        <h4>Prediction Result:</h4>
+        <p class="fs-4">{{ prediction }}</p>
+    </div>
+    {% endif %}
+</section>
+
+<section id="graphs" class="mb-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3 text-center">Disease Distribution</h5>
+                <img src="/graph" alt="Disease Distribution Graph" class="img-fluid rounded mx-auto d-block">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3 text-center">Model Accuracy</h5>
+                <img src="/accuracy-graph" alt="Model Accuracy Graph" class="img-fluid rounded mx-auto d-block">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
